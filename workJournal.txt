@@ -1,0 +1,204 @@
+WorkJournal:
+
+08.00, 21 Kasım 26 
+-----
+Teorik olarak işlem hacmi tahmini:
+
+https://corporate.visa.com/en/sites/visa-perspectives/security-trust/inside-visa-global-commerce-engine.html
+https://www.visa.com/en-us/thought-leadership/innovation/deep-dive-on-solana
+https://corporate.visa.com/content/dam/VCOM/corporate/documents/about-visa-factsheet.pdf
+
+Visa:
+
+	Reliability: With seven independent data centers, our systems run at 99.9999 percent uptime, supported by full redundancy.
+	"As a global payments network Visa has the capacity to execute more than 65,000 transactions per second. "
+	
+	PEAK Capability	:	83,000 transaction per second	
+
+ZiraatBankası:
+	https://www.ziraatbank.com.tr/tr/yatirimci-iliskileri-ZB/finansal-bilgiler/Documents/2025_entegre_faaliyet_raporu.pdf
+	
+	Bireysel Müşteri Sayısı: 50 milyon
+	Toplam Aktif Dijital Müşteri Sayısı: 25 Milyon
+	Dijital Kanallarla gerçekleştirilen işlem sasyısı: 2,3 Milyar
+	Ortalama saniyede işlem: 2_300_000_000 / 365 * 86400 = 73
+	
+Bu ödev için ideal TPS (Transaction per Second): 5000 olabilir.
+
+
+Teorik olarak müşteri/hesap miktarı:
+
+	Visa: 5 Milyar (B)~ Kart
+	Ziraat: 50~ Milyon Müşteri. Ortalama 5 Hesap desek, 250 Milyon Hesap.
+	
+-----
+
+OpenBanking & ÖHVPS 2.0.0 Uyumluluk? -> Müşteri ve Hesap 3rd Party ile paylaşılabilme ihtimali var.
+KVKK Uyum?
+
+Modeller ve İşlemler:
+
+	A. Müşteri ve Hesap Yönetimi
+
+    Müşteri oluşturma, güncelleme ve listeleme servisleri.
+    Müşteriye ait birden fazla hesap oluşturabilme.
+    Hesap detaylarını ve mevcut bakiyeyi sorgulama.
+    Hesapların aktif/pasif durumlarını yönetme.
+
+
+		Müşteri hesabı
+	
+		Serializable
+		
+		User(Müşteri):
+			:UserID(UUIDv7) (Umarız bu recordlar leaklenmeyecektir)
+			:Hesaplar(UserAccountRelations)
+			:FirstName
+			:LastName
+			:TCKimlik
+			:CreationDate
+			:Password(Hash)
+			:Telefon
+		
+		-
+		
+		Bir iç veya dış hesabın (başka bir bankadaki hesabın), bankamızın müşterisiyle bağdaştırmasını yapan ilişki kaydı.
+		
+		Belki müşterinin onayını, belki o zamanki regülasyonun gereksinimlerini (IBAN veya belki yarın doğabilecek bir IBAN2 olayı), vb. eşleştirici bilgileri ilişkiselleştiren record.
+		
+		Serializable
+		
+		UserAccountRelation:
+			InternalAccountID: UUIDv7
+			MüşteriID
+			AccountID
+			CreationDate (UUIDv7 içinde creationTime barındırıyor zaten, ama yarın veri analizi için hesap oluşturma tarihleri gerekince, bu dönüştürme farklı bir tabloda tutulması ve sıklıkla düzenleme gereksinimi oluşturucak. computation maliyeti adına creationDate tutmak daha ucuz.)
+			İşlemGeçmişi (ComputationID?*)
+			IBAN
+			RızaID
+			
+		-
+		
+		Hesap, ortak hesap, openBanking nedenleryile, hesap bankalar arası paylaşılan bir resource olabilme ihtimaline sahip. 	
+			yani bu hesabın sahibinin veya sahiplerinin kim olduğu, ne zaman açıldığı, regülasyonel değişiklikleriden bağımsız bir varlık/resource olabilir
+		
+		Serializable
+		
+		Account(Hesap)
+			:AccountID(UUIDv4) //Account, ortak hesap veya openbanking nedeniyle paylaşılabilen bir resource. Fakat kullanıcının hesabının hangi tarihte açıldığının paylaştığı bir rıza olmayabilir. 
+			:Bakiye(Money)
+			:Status:(Aktif/Pasif)
+		-
+	-
+	
+	B. Finansal İşlemler
+
+	Hesaba para yükleme.
+	Hesaptan para çekme.
+	İki hesap arasında para transferi.
+	İşlem tutarı ve hesap bakiyesi kontrolleri.
+	Her finansal işlem için benzersiz işlem numarası oluşturma.
+	İşlem durumlarının (beklemede, başarılı, başarısız vb.) yönetilmesi.
+	
+		-
+		
+		Requseti güncelleyerek işlem durumlarını ve 
+		işlemi gerçekleştiren transaction'ı bu kayda bağlamak rahat olur ama,
+		sonsuza kadar Inmutable bir SoT/Record olarak kalmasını daha önceliklendiriyorum
+		
+		SQL, Serializable, Idempotent, Immutable/Write-once-never-Update (SOC)
+		
+		TransactionRequest (Source Of Truth/SystemOfRecord) //Müşteriden alınan input kaydı
+			:RequestID(UUIDv7)
+			:UserID
+			:AccountID
+			:TargetAccountID(IBAN)
+			:FundTransferAmount(Money)
+			:AggreedFee(Money)
+			:CreationDate
+			:TransferType:(Havale/SelfHavale/FAST/SWIFT...)
+			:İşlemTipi:(NakitÇıkış/NakitGiriş/Transfer/Payment...)	
+		-
+		
+		İşlemin gerçekleştiricisinin kendisi
+	
+		SQL, ACID, Serializable, Idempotent
+		
+		Transaction 
+			:TransactionRequestID(UUIDv7)
+			:SourceAccountID
+			:TargetAccountID
+			:FundTransferAmount
+			:Fee
+			:CreationDate
+			:CompletionDate
+			:isCompleted:(Pending/Completed/Failed/Declined)
+		
+		//TODO: Transfer Tipi gereklimi tespit et
+		//TODO: ACID araştırması
+		-
+		
+		Transactionu gerçekleştiren yazılım/ortam/makina, runtime, işlem. 
+		Support ve Development/Analiz/Debug ekibi için kısa süreli (1 ay/1Sene) saklanılabilir.
+		
+		NoSQL, Serializable
+		
+		Process 
+			:TransactionId
+			:Reason
+			:Status: (Pending/Completed/Failed/Declined)
+			:Time
+			:Version
+			:AttemptAmount
+			
+		-
+	-
+	
+	C. İşlem Geçmişi
+
+    Hesap bazlı işlem geçmişi.
+    Tarih aralığına göre filtreleme.
+    İşlem türüne göre filtreleme.
+    Minimum ve maksimum tutara göre filtreleme.
+    Sayfalama (pagination) ve sıralama.
+    İşlem detaylarının görüntülenmesi.
+	
+		Model yok. Runtime sırasındaki sonuçlar ve kısa ömürlü indexler.
+		
+	-
+	
+	D. Raporlama
+
+    Toplam para girişi ve çıkışı.
+    Günlük, haftalık ve aylık işlem raporları.
+    Hesap bazlı finansal hareket raporu.
+    Başarılı ve başarısız işlem istatistikleri.
+	
+		Belki rapor modeli, çoğunlukla index.
+		
+	-
+----
+10.11 21 Kasım 26, Modelle ve gereksinim analizi ve tahmini işlem hacmi hesabı bitti.
+----
+
+Java Spring ile POC geliştirmesi.
+
+dependency ve poc süreç/mimari plan:
+
+kurumsal simülasyonu gibi davranıp önce mimari diagram oluşturup ardından poc geliştirmiycem.
+tüm backendi monolith bir uygulama içerisinde yazıp benchmark ve testleri gerçekleştiricem.
+mevcut yazılım ile ne kadar çok işlem gerçekleştirebileceğime bakıcam.
+ardından daha fazla işlem yapabilmek için yazılımı nasıl dağıtarak ölçeklendirebileceğime bakıcam,
+entegrasyon testlerini hazırlıycam.
+dağınık sistemin dayanıklılığını, bazı parçalarını çökerterek test edicem ve çözmek için kubernetes'e geçicem muhtemelen
+dayanıklı ve performanslı olursa sistem, deploymentı kolaylaştırmak için argocd kurucam.
+process ve rapor frontendi kurucam
+kullanıcı frontendi kurucam
+
+10.30
+-----
+
+roadmap:
+
+    ver1) spring mvc, actuator, spring data jpa  (no-async ops)
+
