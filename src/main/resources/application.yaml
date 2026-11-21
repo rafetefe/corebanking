@@ -4,5 +4,15 @@ spring:
   datasource:
     url: jdbc:postgresql://0.0.0.0:5432/corebanking-db
     username: postgres
-    password: mit
+    password: yui
   jpa.hibernate.ddl-auto: update
+
+---
+spring.config.activate.on-profile: docker
+
+server.port: 8080
+
+spring.datasource:
+  url: jdbc:postgresql://postgres-core:5432/corebanking-db
+  username: postgres
+  password: yui
