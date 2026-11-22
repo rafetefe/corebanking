@@ -1,7 +1,7 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.model;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.account;
 
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.model.submodel.AccountStatus;
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.model.submodel.Currency;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.AccountStatus;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.Currency;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -37,8 +37,7 @@ public class AccountEntity {
     public AccountEntity() {
     }
 
-    public AccountEntity(UUID id, Currency currency, BigDecimal balance, AccountStatus accountStatus) {
-        this.id = id;
+    public AccountEntity(Currency currency, BigDecimal balance, AccountStatus accountStatus) {
         this.currency = currency;
         this.balance = balance;
         this.accountStatus = accountStatus;

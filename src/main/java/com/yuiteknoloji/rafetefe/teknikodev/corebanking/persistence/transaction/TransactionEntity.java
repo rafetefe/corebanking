@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.model;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.transaction;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

@@ -1,6 +1,6 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.model;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.process;
 
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.model.submodel.ProcessStatus;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.ProcessStatus;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
