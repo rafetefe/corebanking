@@ -1,7 +1,9 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user;
 
-import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.Objects;
@@ -23,8 +25,7 @@ import java.util.UUID;
 			:Telefon
  */
 
-@Entity
-@Table(name= "users")
+@Table(value="users")
 public class UserEntity {
     @Id
     @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
@@ -41,7 +42,6 @@ public class UserEntity {
     private String phoneNumber;
 
     public UserEntity(){
-
     }
 
     public UserEntity(String firstName, String lastName, String tcKimlik, Instant creationDate, String password, String phoneNumber) {
@@ -51,20 +51,6 @@ public class UserEntity {
         this.creationDate = creationDate;
         this.password = password;
         this.phoneNumber = phoneNumber;
-    }
-
-    @Override
-    public String toString() {
-        return "UserEntity{" +
-                "id=" + id +
-                ", version=" + version +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", tcKimlik='" + tcKimlik + '\'' +
-                ", creationDate=" + creationDate +
-                ", password='" + password + '\'' +
-                ", phoneNumber='" + phoneNumber + '\'' +
-                '}';
     }
 
 
@@ -121,7 +107,6 @@ public class UserEntity {
     }
 
     public void setPassword(String password) {
-        //TODO: hash
         this.password = password;
     }
 
@@ -137,11 +122,25 @@ public class UserEntity {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         UserEntity that = (UserEntity) o;
-        return id == that.id && version == that.version && Objects.equals(firstName, that.firstName) && Objects.equals(lastName, that.lastName) && Objects.equals(tcKimlik, that.tcKimlik) && Objects.equals(creationDate, that.creationDate) && Objects.equals(password, that.password) && Objects.equals(phoneNumber, that.phoneNumber);
+        return version == that.version && Objects.equals(id, that.id) && Objects.equals(firstName, that.firstName) && Objects.equals(lastName, that.lastName) && Objects.equals(tcKimlik, that.tcKimlik) && Objects.equals(creationDate, that.creationDate) && Objects.equals(password, that.password) && Objects.equals(phoneNumber, that.phoneNumber);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(id, version, firstName, lastName, tcKimlik, creationDate, password, phoneNumber);
+    }
+
+    @Override
+    public String toString() {
+        return "UserEntity{" +
+                "id=" + id +
+                ", version=" + version +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", tcKimlik='" + tcKimlik + '\'' +
+                ", creationDate=" + creationDate +
+                ", password='" + password + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
+                '}';
     }
 }

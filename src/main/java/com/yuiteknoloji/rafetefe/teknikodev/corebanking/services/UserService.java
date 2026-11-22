@@ -5,7 +5,6 @@ import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.exceptions.NotFoundE
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.TCKimlik;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserEntity;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserRepository;
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.services.mappers.UserMapper;
 import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,7 +28,7 @@ public class UserService {
 
     public Mono<UserEntity> getUserByTcKimlik(TCKimlik tcKimlik){
         LOG.info("Fetching User with TcKimlik:{}", tcKimlik);
-        return userRepository.getUserEntityByTcKimlik(tcKimlik.toString())
+        return userRepository.findByTcKimlik(tcKimlik.toString())
                 .switchIfEmpty(Mono.error(new NotFoundException("No user found for TcKimlik:" + tcKimlik)))
                 .log(LOG.getName(), FINE);
     }
@@ -37,7 +36,7 @@ public class UserService {
     public Mono<Void> deleteUser(TCKimlik tcKimlik){
         LOG.debug("Searching User for deletion using TcKimlik :{}", tcKimlik);
 
-        return userRepository.getUserEntityByTcKimlik(tcKimlik.toString())
+        return userRepository.findByTcKimlik(tcKimlik.toString())
                 .switchIfEmpty(Mono.error( new NotFoundException("User is requested for deletion but not found with TcKimlik" + tcKimlik)))
                 .flatMap(userRepository::delete);
     }

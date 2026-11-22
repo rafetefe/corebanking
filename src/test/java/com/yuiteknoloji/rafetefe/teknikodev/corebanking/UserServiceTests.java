@@ -2,6 +2,7 @@ package com.yuiteknoloji.rafetefe.teknikodev.corebanking;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.TCKimlik;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserEntity;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,5 +33,20 @@ public class UserServiceTests extends PostgreTestBase {
         userRepository.save(user).block();
 
         assertEquals(1, userRepository.findAll().collectList().block().size());
+    }
+
+    @Test
+    void deleteUser(){
+        assertEquals(0, userRepository.findAll().collectList().block().size());
+
+        UserEntity user = new UserEntity("Ada", "Lovelace", "12345678901", Instant.now(), "hash", "+905551234567");
+        user.setId(UUID.randomUUID());
+        userRepository.save(user).block();
+
+        assertEquals(1, userRepository.findAll().collectList().block().size());
+
+        UserEntity ue = userRepository.findByTcKimlik(new TCKimlik("12345678901").toString()).block();
+        userRepository.delete(ue).block();
+        assertEquals(0, userRepository.findAll().collectList().block().size());
     }
 }

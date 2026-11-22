@@ -9,5 +9,5 @@ import java.util.UUID;
 
 @Repository
 public interface UserRepository extends ReactiveCrudRepository<UserEntity, UUID> {
-    Mono<UserEntity> getUserEntityByTcKimlik(String tcKimlik);
+    Mono<UserEntity> findByTcKimlik(String tcKimlik);
 }
