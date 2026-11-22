@@ -1,15 +1,18 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking;
 
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserEntity;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.data.r2dbc.test.autoconfigure.DataR2dbcTest;
 
-@SpringBootTest(webEnvironment = RANDOM_PORT)
+import java.time.Instant;
+import java.util.UUID;
+
+@DataR2dbcTest(properties = "spring.sql.init.mode=always")
 public class UserServiceTests extends PostgreTestBase {
 
     @Autowired
@@ -17,11 +20,17 @@ public class UserServiceTests extends PostgreTestBase {
 
     @BeforeEach
     void setupDb(){
-        userRepository.deleteAll();
+        userRepository.deleteAll().block();
     }
 
     @Test
     void getUser(){
         assertEquals(0, userRepository.findAll().collectList().block().size());
+
+        UserEntity user = new UserEntity("Ada", "Lovelace", "12345678901", Instant.now(), "hash", "+905551234567");
+        user.setId(UUID.randomUUID());
+        userRepository.save(user).block();
+
+        assertEquals(1, userRepository.findAll().collectList().block().size());
     }
 }
