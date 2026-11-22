@@ -1,10 +1,8 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.transactionrequest;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Version;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.requests.UserRequest;
 import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.Immutable;
-import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -13,65 +11,29 @@ import java.util.UUID;
 
 @Immutable
 @Table(name="transaction_requests")
-public class TransactionRequestEntity {
-    @Id
-    @UuidGenerator(style= UuidGenerator.Style.VERSION_7)
-    private UUID id;
+public class TransactionRequestEntity extends UserRequest {
 
-    @Version
-    private int version;
-
-    private UUID userId;
-    private UUID accountId;
+    private UUID sourceAccountId;
     private UUID targetAccountId;
-    private String IBAN;
+    private String targetIBAN;
     private BigDecimal fundTransferAmount;
     private BigDecimal agreedFee;
-    private Instant creationDate;
 
-    public TransactionRequestEntity() {
-    }
-
-    public TransactionRequestEntity(UUID userId, UUID accountId, UUID targetAccountId, String IBAN, BigDecimal fundTransferAmount, BigDecimal agreedFee, Instant creationDate) {
-        this.userId = userId;
-        this.accountId = accountId;
+    public TransactionRequestEntity(UUID userId, Instant creationDate, UUID accountId, UUID targetAccountId, String targetIBAN, BigDecimal fundTransferAmount, BigDecimal agreedFee) {
+        super(userId, creationDate);
+        this.sourceAccountId = accountId;
         this.targetAccountId = targetAccountId;
-        this.IBAN = IBAN;
+        this.targetIBAN = targetIBAN;
         this.fundTransferAmount = fundTransferAmount;
         this.agreedFee = agreedFee;
-        this.creationDate = creationDate;
     }
 
-    public UUID getId() {
-        return id;
+    public UUID getSourceAccountId() {
+        return sourceAccountId;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public int getVersion() {
-        return version;
-    }
-
-    public void setVersion(int version) {
-        this.version = version;
-    }
-
-    public UUID getUserId() {
-        return userId;
-    }
-
-    public void setUserId(UUID userId) {
-        this.userId = userId;
-    }
-
-    public UUID getAccountId() {
-        return accountId;
-    }
-
-    public void setAccountId(UUID accountId) {
-        this.accountId = accountId;
+    public void setSourceAccountId(UUID sourceAccountId) {
+        this.sourceAccountId = sourceAccountId;
     }
 
     public UUID getTargetAccountId() {
@@ -80,6 +42,14 @@ public class TransactionRequestEntity {
 
     public void setTargetAccountId(UUID targetAccountId) {
         this.targetAccountId = targetAccountId;
+    }
+
+    public String getTargetIBAN() {
+        return targetIBAN;
+    }
+
+    public void setTargetIBAN(String targetIBAN) {
+        this.targetIBAN = targetIBAN;
     }
 
     public BigDecimal getFundTransferAmount() {
@@ -98,38 +68,31 @@ public class TransactionRequestEntity {
         this.agreedFee = agreedFee;
     }
 
-    public Instant getCreationDate() {
-        return creationDate;
-    }
-
-    public void setCreationDate(Instant creationDate) {
-        this.creationDate = creationDate;
-    }
-
     @Override
     public String toString() {
         return "TransactionRequestEntity{" +
-                "id=" + id +
-                ", version=" + version +
-                ", userId=" + userId +
-                ", accountId=" + accountId +
+                "sourceAccountId=" + sourceAccountId +
                 ", targetAccountId=" + targetAccountId +
-                ", IBAN='" + IBAN + '\'' +
+                ", targetIBAN='" + targetIBAN + '\'' +
                 ", fundTransferAmount=" + fundTransferAmount +
                 ", agreedFee=" + agreedFee +
+                ", userId=" + userId +
                 ", creationDate=" + creationDate +
+                ", id=" + id +
+                ", version=" + version +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
         TransactionRequestEntity that = (TransactionRequestEntity) o;
-        return version == that.version && Objects.equals(id, that.id) && Objects.equals(userId, that.userId) && Objects.equals(accountId, that.accountId) && Objects.equals(targetAccountId, that.targetAccountId) && Objects.equals(IBAN, that.IBAN) && Objects.equals(fundTransferAmount, that.fundTransferAmount) && Objects.equals(agreedFee, that.agreedFee) && Objects.equals(creationDate, that.creationDate);
+        return Objects.equals(sourceAccountId, that.sourceAccountId) && Objects.equals(targetAccountId, that.targetAccountId) && Objects.equals(targetIBAN, that.targetIBAN) && Objects.equals(fundTransferAmount, that.fundTransferAmount) && Objects.equals(agreedFee, that.agreedFee);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, version, userId, accountId, targetAccountId, IBAN, fundTransferAmount, agreedFee, creationDate);
+        return Objects.hash(super.hashCode(), sourceAccountId, targetAccountId, targetIBAN, fundTransferAmount, agreedFee);
     }
 }
