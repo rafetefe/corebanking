@@ -3,17 +3,14 @@ package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel;
 import java.util.Objects;
 
 public class TCKimlik {
-    //TODO: Converter for Basic Persistence Model
 
-    private String tc;
+    private final String tc;
 
-    TCKimlik(){
-    }
-
-    TCKimlik(String tcAsTxt){
+    public TCKimlik(String tcAsTxt){
         if(tcAsTxt.chars().allMatch(Character::isDigit) && tcAsTxt.length() == 11){
             tc = tcAsTxt;
         }else{
+            tc=null;
             throw new RuntimeException("Geçersiz TC");
         }
     }
@@ -25,6 +22,12 @@ public class TCKimlik {
         return Objects.equals(tc, tcKimlik.tc);
     }
 
+    public boolean equals(String o) {
+        if (o == null || o.isEmpty()) return false;
+        TCKimlik tcKimlik = new TCKimlik(o);
+        return tc.equals(tcKimlik.tc);
+    }
+
     @Override
     public int hashCode() {
         return Objects.hashCode(tc);
@@ -32,8 +35,6 @@ public class TCKimlik {
 
     @Override
     public String toString() {
-        return "TCKimlik{" +
-                "tc='" + tc + '\'' +
-                '}';
+        return tc;
     }
 }

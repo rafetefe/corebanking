@@ -1,5 +1,6 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user;
 
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.TCKimlik;
 import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;
 
