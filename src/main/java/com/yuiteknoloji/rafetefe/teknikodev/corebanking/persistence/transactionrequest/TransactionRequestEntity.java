@@ -24,6 +24,7 @@ public class TransactionRequestEntity {
     private UUID userId;
     private UUID accountId;
     private UUID targetAccountId;
+    private String IBAN;
     private BigDecimal fundTransferAmount;
     private BigDecimal agreedFee;
     private Instant creationDate;
@@ -31,13 +32,14 @@ public class TransactionRequestEntity {
     public TransactionRequestEntity() {
     }
 
-    public TransactionRequestEntity(UUID accountId, UUID userId, UUID targetAccountId, Instant creationDate, BigDecimal agreedFee, BigDecimal fundTransferAmount) {
-        this.accountId = accountId;
+    public TransactionRequestEntity(UUID userId, UUID accountId, UUID targetAccountId, String IBAN, BigDecimal fundTransferAmount, BigDecimal agreedFee, Instant creationDate) {
         this.userId = userId;
+        this.accountId = accountId;
         this.targetAccountId = targetAccountId;
-        this.creationDate = creationDate;
-        this.agreedFee = agreedFee;
+        this.IBAN = IBAN;
         this.fundTransferAmount = fundTransferAmount;
+        this.agreedFee = agreedFee;
+        this.creationDate = creationDate;
     }
 
     public UUID getId() {
@@ -105,14 +107,29 @@ public class TransactionRequestEntity {
     }
 
     @Override
+    public String toString() {
+        return "TransactionRequestEntity{" +
+                "id=" + id +
+                ", version=" + version +
+                ", userId=" + userId +
+                ", accountId=" + accountId +
+                ", targetAccountId=" + targetAccountId +
+                ", IBAN='" + IBAN + '\'' +
+                ", fundTransferAmount=" + fundTransferAmount +
+                ", agreedFee=" + agreedFee +
+                ", creationDate=" + creationDate +
+                '}';
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         TransactionRequestEntity that = (TransactionRequestEntity) o;
-        return version == that.version && Objects.equals(id, that.id) && Objects.equals(userId, that.userId) && Objects.equals(accountId, that.accountId) && Objects.equals(targetAccountId, that.targetAccountId) && Objects.equals(fundTransferAmount, that.fundTransferAmount) && Objects.equals(agreedFee, that.agreedFee) && Objects.equals(creationDate, that.creationDate);
+        return version == that.version && Objects.equals(id, that.id) && Objects.equals(userId, that.userId) && Objects.equals(accountId, that.accountId) && Objects.equals(targetAccountId, that.targetAccountId) && Objects.equals(IBAN, that.IBAN) && Objects.equals(fundTransferAmount, that.fundTransferAmount) && Objects.equals(agreedFee, that.agreedFee) && Objects.equals(creationDate, that.creationDate);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, version, userId, accountId, targetAccountId, fundTransferAmount, agreedFee, creationDate);
+        return Objects.hash(id, version, userId, accountId, targetAccountId, IBAN, fundTransferAmount, agreedFee, creationDate);
     }
 }
