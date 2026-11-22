@@ -5,6 +5,11 @@ spring:
     url: r2dbc:postgresql://0.0.0.0:5432/corebanking-db
     username: postgres
     password: yui
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: jdbc:postgresql://0.0.0.0:5432/corebanking-db
+    user: postgres
+    password: yui
 
 
 api:
@@ -31,4 +36,9 @@ spring:
   r2dbc:
     url: r2dbc:postgresql://postgres-core:5432/corebanking-db
     username: postgres
+    password: yui
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: jdbc:postgresql://postgres-core:5432/corebanking-db
+    user: postgres
     password: yui

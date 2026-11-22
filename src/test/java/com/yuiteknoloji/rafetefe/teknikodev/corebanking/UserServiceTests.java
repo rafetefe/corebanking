@@ -9,11 +9,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.r2dbc.test.autoconfigure.DataR2dbcTest;
+import org.springframework.boot.liquibase.autoconfigure.LiquibaseAutoConfiguration;
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@DataR2dbcTest(properties = "spring.sql.init.mode=always")
+@DataR2dbcTest
+@ImportAutoConfiguration(LiquibaseAutoConfiguration.class)
 public class UserServiceTests extends PostgreTestBase {
 
     @Autowired
