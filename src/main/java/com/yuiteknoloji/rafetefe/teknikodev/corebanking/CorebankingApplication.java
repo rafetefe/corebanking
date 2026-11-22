@@ -9,3 +9,4 @@ public class CorebankingApplication {
 		SpringApplication.run(CorebankingApplication.class, args);
 	}
 }
+

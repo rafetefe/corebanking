@@ -200,5 +200,20 @@ kullanıcı frontendi kurucam
 
 roadmap:
 
-    ver1) spring mvc, actuator, spring data jpa  (no-async ops)
+    ver1) spring mvc (tomcat), actuator, spring data jpa, postgresql driver  (no-async, no io)
+        docker kullanmadan alınan responselar vs docker içerisindeki performans: tomcat ve spring çalıştırırken belli olduğu idda edilmeyecek müddette bir fark (docker kaynakları limitsiz*)
+
+    ver2) spring webflux (netty), actuator, spring data jpa, postgresql driver (async, no io)
+        bütün cpu'u kullanarak ve netty'nin varsayılan http pipeline limitini 128'den 2048'e çıkartarak saniyede 100k
+        requeste yanıt verebilen bir formda çalıştırabildim. sunucu en fazla 800mb ram ve tüm cpu'u kullandı (12/10 core)
+
+        şimdi io limitasyonunu test etmeye çalışıcam
+
+        vertical scaling ile lokal makinamın limitini bulduğuma göre, microservicelerdeki benchmarklarım daha farklı olucak:
+        bozulmayana ne kadar parçaçıklaştırabiliriz, bottleneck neresi çıkıcak ve nasıl çözülecek.
+
+        tabi bunun için backendin logicini tamamlamam gerekiyor, o yüzden tasarladığım modelleri implemente edip
+        unit testler yazıcam)
+
+
 
