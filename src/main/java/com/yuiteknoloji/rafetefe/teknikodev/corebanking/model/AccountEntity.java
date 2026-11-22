@@ -1,6 +1,7 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.model;
 
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.model.submodel.AccountStatus;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.model.submodel.Currency;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -8,7 +9,6 @@ import jakarta.persistence.Version;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
-import java.util.Currency;
 import java.util.Objects;
 import java.util.UUID;
 
