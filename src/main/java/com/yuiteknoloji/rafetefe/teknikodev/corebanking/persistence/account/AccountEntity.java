@@ -2,25 +2,15 @@ package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.account;
 
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.AccountStatus;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.Currency;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
+import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.UUID;
 
-/*
-		Account(Hesap)
-			:AccountID(UUIDv4) //Account, ortak hesap veya openbanking nedeniyle paylaşılabilen bir resource. Fakat kullanıcının hesabının hangi tarihte açıldığının paylaştığı bir rıza olmayabilir.
-			:Currency
-			:Bakiye(Money)
-			:Status:(Aktif/Pasif)
- */
-
-@Entity
 @Table(name="accounts")
 public class AccountEntity {
     @Id

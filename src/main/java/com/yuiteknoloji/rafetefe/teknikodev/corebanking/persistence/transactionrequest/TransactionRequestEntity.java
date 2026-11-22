@@ -1,9 +1,8 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.transactionrequest;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
+import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.UuidGenerator;
 
@@ -12,19 +11,6 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/*
-			:RequestID(UUIDv7)
-			:UserID
-			:AccountID
-			:TargetAccountID(IBAN)
-			:FundTransferAmount(Money)
-			:AggreedFee(Money)
-			:CreationDate
-			:TransferType:(Havale/SelfHavale/FAST/SWIFT...)
-			:İşlemTipi:(NakitÇıkış/NakitGiriş/Transfer/Payment...)
- */
-
-@Entity
 @Immutable
 @Table(name="transaction_requests")
 public class TransactionRequestEntity {

@@ -9,23 +9,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/*
-		Müşteri hesabı
-
-		Serializable
-
-		User(Müşteri):
-			:UserID(UUIDv7) (Umarız bu recordlar leaklenmeyecektir)
-			:Hesaplar(UserAccountRelations)
-			:FirstName
-			:LastName
-			:TCKimlik
-			:CreationDate
-			:Password(Hash)
-			:Telefon
- */
-
-@Table(value="users")
+@Table(name="users")
 public class UserEntity {
     @Id
     @UuidGenerator(style = UuidGenerator.Style.VERSION_7)

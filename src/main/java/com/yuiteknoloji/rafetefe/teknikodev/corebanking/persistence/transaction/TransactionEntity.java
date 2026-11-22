@@ -1,9 +1,8 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.transaction;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
+import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.UuidGenerator;
 import org.hibernate.resource.transaction.spi.TransactionStatus;
 
@@ -12,25 +11,6 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/*
-		SQL, ACID, Serializable, Idempotent
-
-		Transaction
-			:TransactionRequestID(UUIDv7)
-			:SourceAccountID
-			:TargetAccountID
-			:FundTransferAmount
-			:Fee
-			:CreationDate
-			:CompletionDate
-			:~~isCompleted:(Pending/Completed/Failed/Declined)~~ transactionStatus
-
-		//TODO: Transfer Tipi gereklimi tespit et
-		//TODO: ACID araştırması
-		-
- */
-
-@Entity
 @Table(name="transactions")
 public class TransactionEntity {
     @Id
