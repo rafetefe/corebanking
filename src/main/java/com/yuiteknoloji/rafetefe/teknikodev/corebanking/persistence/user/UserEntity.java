@@ -21,9 +21,9 @@ public class UserEntity {
     private String firstName;
     private String lastName;
     private String tcKimlik;
-    private Instant creationDate;
     private String password;
     private String phoneNumber;
+    private Instant creationDate;
 
     public UserEntity(){
     }
@@ -32,9 +32,9 @@ public class UserEntity {
         this.firstName = firstName;
         this.lastName = lastName;
         this.tcKimlik = tcKimlik;
-        this.creationDate = creationDate;
         this.password = password;
         this.phoneNumber = phoneNumber;
+        this.creationDate = creationDate;
     }
 
 

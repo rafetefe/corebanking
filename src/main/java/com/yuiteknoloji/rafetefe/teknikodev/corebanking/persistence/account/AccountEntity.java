@@ -1,7 +1,7 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.account;
 
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.AccountStatus;
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.Currency;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.account.AccountStatus;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.account.Currency;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
