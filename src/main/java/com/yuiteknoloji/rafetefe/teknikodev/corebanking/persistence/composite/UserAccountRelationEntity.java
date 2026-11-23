@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.useraccountrelation;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.composite;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;

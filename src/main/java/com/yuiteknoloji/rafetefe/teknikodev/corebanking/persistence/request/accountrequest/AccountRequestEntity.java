@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.accountrequest;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.request.accountrequest;
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.requests.UserRequest;
 import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.Immutable;

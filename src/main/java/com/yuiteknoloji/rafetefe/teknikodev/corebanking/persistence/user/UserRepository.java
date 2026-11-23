@@ -10,4 +10,6 @@ import java.util.UUID;
 @Repository
 public interface UserRepository extends ReactiveCrudRepository<UserEntity, UUID> {
     Mono<UserEntity> findByTcKimlik(String tcKimlik);
+
+    Mono<UserEntity> findByPhoneNumber(String phoneNumber);
 }

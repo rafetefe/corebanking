@@ -1,30 +1,32 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.user;
+
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.exceptions.InvalidArgumentException;
 
 import java.util.Objects;
 
-public class TCKimlik {
+public class TcKimlik {
 
     private final String tc;
 
-    public TCKimlik(String tcAsTxt){
+    public TcKimlik(String tcAsTxt){
         if(tcAsTxt.chars().allMatch(Character::isDigit) && tcAsTxt.length() == 11){
             tc = tcAsTxt;
         }else{
             tc=null;
-            throw new RuntimeException("Geçersiz TC");
+            throw new InvalidArgumentException("Geçersiz TC");
         }
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        TCKimlik tcKimlik = (TCKimlik) o;
+        TcKimlik tcKimlik = (TcKimlik) o;
         return Objects.equals(tc, tcKimlik.tc);
     }
 
     public boolean equals(String o) {
         if (o == null || o.isEmpty()) return false;
-        TCKimlik tcKimlik = new TCKimlik(o);
+        TcKimlik tcKimlik = new TcKimlik(o);
         return tc.equals(tcKimlik.tc);
     }
 

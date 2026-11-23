@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.process;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.request.process;
 
 import org.springframework.data.repository.CrudRepository;
 

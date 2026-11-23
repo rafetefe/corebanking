@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.transactionrequest;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.request.transactionrequest;
 
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.requests.UserRequest;
 import org.springframework.data.relational.core.mapping.Table;

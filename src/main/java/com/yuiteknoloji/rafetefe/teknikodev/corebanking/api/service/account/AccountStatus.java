@@ -1,4 +1,4 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.account;
 
 //Open to analysis
 public enum AccountStatus {

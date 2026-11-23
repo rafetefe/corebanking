@@ -1,6 +1,5 @@
-package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.process;
+package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.request.process;
 
-import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.ProcessStatus;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
