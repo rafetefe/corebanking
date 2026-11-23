@@ -1,30 +1,15 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.process;
 
 import com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.submodel.ProcessStatus;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
+import org.springframework.data.relational.core.mapping.Table;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/*
-		NoSQL, Serializable
-
-		Process
-			:TransactionId
-			:Reason
-			:Status: (Pending/Completed/Failed/Declined)
-			:Time
-			:Version //TODO:
-			:AttemptAmount
- */
-
-//TODO:Convert to mongodb/nosql
-@Entity
 @Table(name="processes")
 public class ProcessEntity {
     @Id

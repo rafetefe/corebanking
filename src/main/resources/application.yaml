@@ -1,18 +1,44 @@
 spring:
   application:
     name: corebanking
-  datasource:
-    url: jdbc:postgresql://0.0.0.0:5432/corebanking-db
+  r2dbc:
+    url: r2dbc:postgresql://0.0.0.0:5432/corebanking-db
     username: postgres
     password: yui
-  jpa.hibernate.ddl-auto: update
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: jdbc:postgresql://0.0.0.0:5432/corebanking-db
+    user: postgres
+    password: yui
+
+
+api:
+  common:
+    version: 1.0.0
+    title: corebanking
+    description: description
+    termsOfService: termsOfService
+    license: GNU General Public v3
+    licenseUrl: https://fsf.org
+    externalDocDesc: rafetefe.github.io
+    externalDocUrl: rafetefe.github.io
+    contact:
+      name: rafetefe
+      url: github.com/rafetefe
+      email: rafetefegazanfer@gmail.com
 
 ---
 spring.config.activate.on-profile: docker
 
 server.port: 8080
 
-spring.datasource:
-  url: jdbc:postgresql://postgres-core:5432/corebanking-db
-  username: postgres
-  password: yui
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://postgres-core:5432/corebanking-db
+    username: postgres
+    password: yui
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: jdbc:postgresql://postgres-core:5432/corebanking-db
+    user: postgres
+    password: yui
