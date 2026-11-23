@@ -1,0 +1,38 @@
+v1:
+    LocalRun:
+
+    20 20 2 actuator
+    1063k requests in 20.02s, 444 MB read
+    10k errors (0 timeouts)
+    avg:167ms
+    -------
+    20 20 40 (2failMode) actuator
+    avg: 2906.42 ms / 3 saniye
+    -------
+
+    ContainerRun:
+
+    20 20 2 actuator
+    248k requests in 20.04s, 102 MB read
+    2k errors (0 timeouts)
+    avg:319ms
+    -------
+    20 20 20/40 (2failMode) actuator
+    avg:2744ms
+    868k requests in 20.22s, 263 MB read
+    6k errors (0 timeouts)
+
+    -------
+
+    StaticComputeResult:
+
+    187.81 ms
+    304k requests in 20.02s, 46.5 MB read
+    2k errors (0 timeouts)
+    avg: 187ms
+
+v2:
+
+    autocannon -c 1000 -d 10 -p 1000 -m GET "http://localhost:8080/actuator"
+    1482k requests in 12.66s, 165 MB read
+    avg: 4310.05 ms
