@@ -17,6 +17,10 @@ public class TcKimlik {
         }
     }
 
+    public static TcKimlik of(String tcAsTxt){
+        return new TcKimlik(tcAsTxt);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

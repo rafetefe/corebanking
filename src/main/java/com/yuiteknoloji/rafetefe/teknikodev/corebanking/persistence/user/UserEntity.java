@@ -1,11 +1,14 @@
 package com.yuiteknoloji.rafetefe.teknikodev.corebanking.persistence.user;
 
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.user.PhoneNumber;
+import com.yuiteknoloji.rafetefe.teknikodev.corebanking.api.service.user.TcKimlik;
 import org.hibernate.annotations.UuidGenerator;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -28,13 +31,19 @@ public class UserEntity {
     public UserEntity(){
     }
 
-    public UserEntity(String firstName, String lastName, String tcKimlik, Instant creationDate, String password, String phoneNumber) {
+    public UserEntity(String firstName,
+                      String lastName,
+                      TcKimlik tcKimlik,
+                      Instant creationDate,
+                      String password,
+                      PhoneNumber phoneNumber) {
+
         this.firstName = firstName;
         this.lastName = lastName;
-        this.tcKimlik = tcKimlik;
+        this.tcKimlik = tcKimlik.toString();
         this.password = password;
-        this.phoneNumber = phoneNumber;
-        this.creationDate = creationDate;
+        this.phoneNumber = phoneNumber.toString();
+        this.creationDate = creationDate.truncatedTo(ChronoUnit.MILLIS);
     }
 
 
@@ -70,12 +79,12 @@ public class UserEntity {
         this.lastName = lastName;
     }
 
-    public String getTcKimlik() {
-        return tcKimlik;
+    public TcKimlik getTcKimlik() {
+        return TcKimlik.of(tcKimlik);
     }
 
-    public void setTcKimlik(String tcKimlik) {
-        this.tcKimlik = tcKimlik;
+    public void setTcKimlik(TcKimlik tcKimlik) {
+        this.tcKimlik = tcKimlik.toString();
     }
 
     public Instant getCreationDate() {
@@ -83,7 +92,7 @@ public class UserEntity {
     }
 
     public void setCreationDate(Instant creationDate) {
-        this.creationDate = creationDate;
+        this.creationDate = creationDate.truncatedTo(ChronoUnit.MILLIS);;
     }
 
     public String getPassword() {
@@ -98,8 +107,8 @@ public class UserEntity {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+    public void setPhoneNumber(PhoneNumber phoneNumber) {
+        this.phoneNumber = phoneNumber.toString();
     }
 
     @Override

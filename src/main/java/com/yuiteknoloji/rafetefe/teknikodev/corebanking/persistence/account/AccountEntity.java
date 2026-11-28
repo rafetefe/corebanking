@@ -13,6 +13,14 @@ import java.util.UUID;
 
 @Table(name="accounts")
 public class AccountEntity {
+
+    /*
+    Belki balance varlığını, money varlığını wrapleyen bir abstraction ile ayrıştırabiliriz.
+    private class Balance{
+        private Money amount;
+    }
+     */
+
     @Id
     @UuidGenerator(style = UuidGenerator.Style.RANDOM)//UUID4
     private UUID id;
@@ -21,16 +29,34 @@ public class AccountEntity {
     private int version;
 
     private Currency currency;
+
+    /*
+        money during save
+        big decimal during db
+        money during read
+     */
     private BigDecimal balance;
+
+
     private AccountStatus accountStatus;
 
     public AccountEntity() {
     }
 
-    public AccountEntity(Currency currency, BigDecimal balance, AccountStatus accountStatus) {
+    public AccountEntity(Currency currency,
+                         Money balance,
+                         AccountStatus accountStatus) {
         this.currency = currency;
-        this.balance = balance;
+        this.balance = balance.bigDecimalValue();
         this.accountStatus = accountStatus;
+    }
+
+    public Money getBalance() {
+        return Money.of(balance);
+    }
+
+    public void setBalance(Money money) {
+        this.balance = money.bigDecimalValue();
     }
 
     public UUID getId() {
@@ -55,14 +81,6 @@ public class AccountEntity {
 
     public void setCurrency(Currency currency) {
         this.currency = currency;
-    }
-
-    public BigDecimal getBalance() {
-        return balance;
-    }
-
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
     }
 
     public AccountStatus getStatus() {
