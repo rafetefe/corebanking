@@ -12,6 +12,10 @@ public class PhoneNumber {
         this.phone = phoneAsTxt;
     }
 
+    public static PhoneNumber of(String phoneAsTxt){
+        return new PhoneNumber(phoneAsTxt);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
